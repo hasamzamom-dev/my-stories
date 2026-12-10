@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم القصص | Stories World</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+  }
+
+  * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Cairo', sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* تأثير خلفية متحركة خفيفة */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.05) 0%, transparent 50%);
+    animation: rotate 20s linear infinite;
+    z-index: -1;
+  }
+
+  @keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+
+  header h1 {
+    font-size: 2.5em;
+    font-weight: 900;
+    background: linear-gradient(to left, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    animation: fadeInDown 1s ease-out;
+  }
+
+  header p {
+    color: var(--text-muted);
+    font-size: 1.1em;
+    animation: fadeInUp 1s ease-out;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    gap: 25px;
+  }
+
+  .story-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .story-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent), #818cf8);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .story-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(56, 189, 248, 0.2);
+  }
+
+  .story-card:hover::before {
+    opacity: 1;
+  }
+
+  .story-card h2 {
+    color: var(--text-main);
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    transition: color 0.3s;
+  }
+
+  .story-card:hover h2 {
+    color: var(--accent);
+  }
+
+  .story-card p {
+    color: var(--text-muted);
+    font-size: 1em;
+    margin-bottom: 25px;
+  }
+
+  .story-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+  }
+
+  .story-card a:hover {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 0.9em;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    margin-top: 40px;
+  }
+
+  /* الحركات */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>عالم القصص ✨</h1>
+  <p>اكتشف عوالم جديدة، واعش تجارب لا تُنسى</p>
+</header>
+
+<div class="container">
+
+  <div class="story-card">
+    <h2>🌲 الغابة المظلمة</h2>
+    <p>مغامرة غامضة في أعماق غابة لم تطأها قدم من قبل... ماذا يخبئ لك القدر هناك؟</p>
+    <a href="story1.html">
+      اقرأ القصة <span>←</span>
+    </a>
+  </div>
+
+  <div class="story-card">
+    <h2>🚀 رحلة إلى الفضاء</h2>
+    <p>انطلق في رحلة مذهلة إلى أعماق الكون، حيث النجوم تحكي قصصاً لم تسمعها من قبل.</p>
+    <a href="story2.html">
+      اقرأ القصة <span>←</span>
+    </a>
+  </div>
+
+  <div class="story-card">
+    <h2>🌊 أسرار النهر</h2>
+    <p>رحلة هادئة على ضفاف النهر، حيث تختلط أصوات الماء بهمسات الماضي.</p>
+    <a href="story3.html">
+      اقرأ القصة <span>←</span>
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  صُنع بشغف ❤️ | جميع الحقوق محفوظة © 2024
+</footer>
+
+</body>
+  </html>
